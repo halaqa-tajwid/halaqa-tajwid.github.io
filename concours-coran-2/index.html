@@ -34,7 +34,6 @@ input.t{width:100%;font:inherit;padding:12px 14px;border:1.5px solid #8ba399;bor
 .age{max-width:140px}
 .aide{font-size:15px;color:var(--gris);margin-top:6px}
 .e{color:var(--err);font-size:15px;font-weight:600;margin-top:6px}.e:empty{display:none}
-.stop{background:#fdecea;border:2px solid var(--err);border-radius:12px;padding:16px;font-size:18px;margin-top:16px}form:has(.stop) .nav,form:has(.stop) fieldset+fieldset{display:none}
 input[aria-invalid=true]{border-color:var(--err)}
 :focus-visible{outline:3px solid var(--or);outline-offset:2px}
 .cats{display:grid;gap:10px;margin-top:18px}
@@ -63,7 +62,7 @@ button.rec{background:var(--err);border-color:var(--err);color:#fff}
 <header class="band hero"><div class="in">
 <div><p class="ar" lang="ar" dir="rtl" style="text-align:left;margin:0">مسابقة القرآن الكريم</p>
 <h1>Concours Coran Ramadan 1448</h1>
-<p>Inscriptions <b>du 10 au 20 janvier</b>. Réservé aux 18 ans et moins. Sept catégories, avec des cadeaux pour les trois premiers de chacune.</p></div>
+<p>Inscriptions <b>du 10 au 20 janvier</b>. Sept catégories, enfants et adultes, avec des cadeaux pour les trois premiers de chacune.</p></div>
 <svg viewBox="0 0 480 330" role="img" aria-label="Mosquée au clair de lune, vue à travers une arche">
 <defs><linearGradient id="ciel" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0f6b57"/><stop offset="1" stop-color="#5fae8f"/></linearGradient><clipPath id="arc"><path d="M50 330V170C50 90 170 70 240 12C310 70 430 90 430 170V330Z"/></clipPath></defs>
 <path d="M36 330V166C36 80 164 62 240 -4C316 62 444 80 444 166V330Z" fill="#d9a93f"/>
@@ -84,7 +83,7 @@ button.rec{background:var(--err);border-color:var(--err);color:#fff}
 <fieldset data-s="candidat"><h2 tabindex="-1">Qui participe ?</h2>
 <div class="duo"><div><label class="c" for="prenom">Prénom</label><input class="t" id="prenom" autocomplete="off"><p class="e" id="e-prenom"></p></div>
 <div><label class="c" for="nom">Nom</label><input class="t" id="nom" autocomplete="off"><p class="e" id="e-nom"></p></div></div>
-<label class="c" for="age">Âge</label><input class="t age" id="age" type="number" inputmode="numeric" min="3" max="18"><p class="aide">Concours réservé aux 18 ans et moins.</p><p class="e" id="e-age" role="alert"></p>
+<label class="c" for="age">Âge</label><input class="t age" id="age" type="number" inputmode="numeric" min="3" max="110"><p class="aide">L'âge sert à proposer les bonnes catégories.</p><p class="e" id="e-age" role="alert"></p>
 <div id="bloccat" hidden><label class="c" id="groupe"></label><div class="cats" id="cats" role="radiogroup" aria-labelledby="groupe" style="margin-top:8px"></div><p class="e" id="e-cat"></p></div></fieldset>
 
 <fieldset data-s="contact"><h2 tabindex="-1" id="tcontact"></h2><p class="aide" id="acontact"></p>
@@ -132,12 +131,11 @@ const age=()=>+$('age').value, mineur=()=>ageOk()&&age()<18, adulte=()=>age()>16
 const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 const err=(id,m)=>{$('e-'+id).textContent=m||'';const c=$(id);if(c&&c.matches('input'))c.setAttribute('aria-invalid',!!m);return !m};
 
-const TROP="Votre tranche d'âge n'est pas concernée par ce concours. Il est réservé aux 18 ans et moins.";
-const ageOk=()=>Number.isInteger(age())&&age()>=3&&age()<=18;
+const ageOk=()=>Number.isInteger(age())&&age()>=3&&age()<=110;
 function choix(){
   $('bloccat').hidden=!ageOk();if(!ageOk())return;
   if(cat!==null&&CATS[cat][3]!==+adulte()){cat=null;videAudio()}
-  $('groupe').textContent=adulte()?'Catégorie (17 et 18 ans)':'Catégorie (16 ans et moins)';
+  $('groupe').textContent=adulte()?'Catégorie (plus de 16 ans)':'Catégorie (16 ans et moins)';
   $('cats').innerHTML=CATS.map((c,i)=>c[3]===+adulte()?`<label class="cat"><input type="radio" name="cat" value="${i}" ${cat===i?'checked':''}><span><b>${c[0]}</b><small>${c[1]}</small></span></label>`:'').join('');
 }
 function suite(){
@@ -157,7 +155,7 @@ function verifie(){
   const v=i=>$(i).value.trim();
   return [
     err('prenom',v('prenom')?'':'Écrivez le prénom.'),err('nom',v('nom')?'':'Écrivez le nom.'),
-    err('age',ageOk()?'':age()>18?TROP:"Écrivez l'âge en années, par exemple 9."),err('cat',ageOk()&&cat===null?'Choisissez une catégorie.':''),
+    err('age',ageOk()?'':"Écrivez l'âge en années, par exemple 9."),err('cat',ageOk()&&cat===null?'Choisissez une catégorie.':''),
     err('parent',!mineur()||v('parent')?'':'Écrivez le nom du parent.'),
     err('tel',/^(\+|00)?\d{9,14}$/.test(v('tel').replace(/[\s.()-]/g,''))?'':'Ce numéro semble incomplet.'),
     err('mail',/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('mail'))?'':'Cette adresse semble incorrecte.'),
@@ -203,7 +201,7 @@ $('bplay').onclick=()=>{if(son.paused)son.play().catch(()=>err('audio',"Ce fichi
 son.onplay=()=>$('bplay').textContent='Pause';son.onpause=()=>$('bplay').textContent='Écouter';
 son.ontimeupdate=()=>{const d=duree||son.duration;if(d&&isFinite(d))$('lec').style.width=Math.min(100,son.currentTime/d*100)+'%'};
 son.onended=()=>{ecoute=true;err('audio','');$('lec').style.width='100%';$('bplay').textContent='Réécouter';majAudio()};
-$('age').oninput=()=>{$('e-age').classList.toggle('stop',age()>18);err('age',age()>18?TROP:'');err('cat','');$('ok1').checked=$('ok2').checked=$('valide').checked=false;ecoute=false;montre()};
+$('age').oninput=()=>{err('age','');err('cat','');$('ok1').checked=$('ok2').checked=$('valide').checked=false;ecoute=false;montre()};
 $('cats').onchange=e=>{const n=+e.target.value;if(cat!==n){const a=blob;cat=n;videAudio();suite();err('audio',a?'La catégorie a changé : refaites la récitation.':'')}err('cat','')};
 $('f').onsubmit=e=>{
   e.preventDefault();
