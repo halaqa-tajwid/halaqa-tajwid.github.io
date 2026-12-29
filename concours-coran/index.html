@@ -104,7 +104,7 @@ button.rec{background:var(--err);border-color:var(--err);color:#fff}
 <label class="ck"><input type="checkbox" id="valide" disabled><span>Je suis le parent. J'ai écouté cet enregistrement en entier et j'accepte qu'il soit envoyé.</span></label></div>
 </fieldset>
 
-<div class="act nav"><button type="button" id="prec">Retour</button><button class="p" id="suiv">Continuer</button></div>
+<div class="act nav"><button type="button" id="prec">Retour</button><button class="p" id="suiv">Continuer</button><button type="button" class="rec" id="bstop" hidden>Arrêter</button></div>
 </form>
 <div class="fin" id="fin" hidden><h2 tabindex="-1">Essai terminé</h2><p id="tfin" style="margin-top:14px"></p><div class="act"><button type="button" class="p" id="autre"></button></div></div>
 </section>
@@ -143,7 +143,7 @@ function montre(focus){
   $('prog').innerHTML=S.map((_,i)=>`<i class="${i<=pas?'ok':''}"></i>`).join('');
   $('pas').textContent=`Étape ${pas+1} sur ${S.length}`;
   $('prec').style.visibility=pas?'':'hidden';
-  $('suiv').textContent=pas===2?'Terminer':'Continuer';
+  $('suiv').textContent=pas===2?'Envoyer':'Continuer';
   if(S[pas]==='candidat')choix();
   if(S[pas]==='contact'){
     const m=mineur();$('tcontact').textContent=m?"L'accord du parent":'Vos coordonnées';
@@ -163,7 +163,7 @@ function verifie(){
 function majAudio(){
   $('ecoute').hidden=!blob;$('controle').hidden=!blob||!mineur();$('valide').disabled=!ecoute;
   $('etat').textContent=ecoute?'Écoute terminée. Vous pouvez donner votre accord, ou recommencer.':"Écoutez l'enregistrement jusqu'à la fin pour pouvoir donner votre accord.";
-  $('brec').textContent=rec?'Arrêter':blob?'Recommencer':'Enregistrer';$('brec').className=rec?'rec':'p';
+  $('brec').textContent=blob?'Recommencer':'Enregistrer';$('brec').hidden=$('suiv').hidden=!!rec;$('bstop').hidden=!rec;
   $('fichier').disabled=$('capture').disabled=!!rec;
 }
 function videAudio(){son.pause();son.removeAttribute('src');if(url)URL.revokeObjectURL(url);blob=url=null;ecoute=false;duree=0;$('valide').checked=false;$('fichier').value=$('capture').value='';$('lec').style.width=0;$('bplay').textContent='Écouter'}
@@ -191,7 +191,8 @@ const arrete=()=>{if(rec&&rec.state!=='inactive')rec.stop()};
 function coupe(){clearInterval(minut);flux?.getTracks().forEach(t=>t.stop());ctx?.close();flux=ctx=rec=null}
 
 $('valide').onchange=()=>err('audio','');
-$('brec').onclick=()=>rec?arrete():lance();
+$('brec').onclick=async()=>{await lance();if(rec){$('bstop').focus({preventScroll:true});$('bstop').scrollIntoView({block:'nearest'})}};
+$('bstop').onclick=()=>arrete();
 $('fichier').onchange=$('capture').onchange=e=>{const x=e.target.files[0];if(x)garde(x,x.name,0)};
 $('bplay').onclick=()=>{if(son.paused)son.play().catch(()=>err('audio',"Ce fichier audio n'est pas lisible. Choisissez-en un autre."));else son.pause()};
 son.onplay=()=>$('bplay').textContent='Pause';son.onpause=()=>$('bplay').textContent='Écouter';
