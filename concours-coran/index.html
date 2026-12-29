@@ -33,6 +33,7 @@ input.t{width:100%;font:inherit;padding:12px 14px;border:1.5px solid #8ba399;bor
 .age{max-width:140px}
 .aide{font-size:15px;color:var(--gris);margin-top:6px}
 .e{color:var(--err);font-size:15px;font-weight:600;margin-top:6px}.e:empty{display:none}
+.stop{background:#fdecea;border:2px solid var(--err);border-radius:12px;padding:16px;font-size:18px;margin-top:16px}form:has(.stop) .nav,form:has(.stop) fieldset+fieldset{display:none}
 input[aria-invalid=true]{border-color:var(--err)}
 :focus-visible{outline:3px solid var(--or);outline-offset:2px}
 .cats{display:grid;gap:10px;margin-top:18px}
@@ -131,7 +132,7 @@ const age=()=>+$('age').value, mineur=()=>age()<18, adulte=()=>age()>16;
 const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 const err=(id,m)=>{$('e-'+id).textContent=m||'';const c=$(id);if(c&&c.matches('input'))c.setAttribute('aria-invalid',!!m);return !m};
 
-const TROP='Le concours est réservé aux 18 ans et moins. Inscription impossible.';
+const TROP="Votre tranche d'âge n'est pas concernée par ce concours. Il est réservé aux 18 ans et moins.";
 const ageOk=()=>Number.isInteger(age())&&age()>=3&&age()<=18;
 function choix(){
   $('bloccat').hidden=!ageOk();if(!ageOk())return;
@@ -199,7 +200,7 @@ $('bplay').onclick=()=>{if(son.paused)son.play().catch(()=>err('audio',"Ce fichi
 son.onplay=()=>$('bplay').textContent='Pause';son.onpause=()=>$('bplay').textContent='Écouter';
 son.ontimeupdate=()=>{const d=duree||son.duration;if(d&&isFinite(d))$('lec').style.width=Math.min(100,son.currentTime/d*100)+'%'};
 son.onended=()=>{ecoute=true;err('audio','');$('lec').style.width='100%';$('bplay').textContent='Réécouter';majAudio()};
-$('age').oninput=()=>{err('age',age()>18?TROP:'');err('cat','');$('ok1').checked=$('ok2').checked=$('valide').checked=false;choix()};
+$('age').oninput=()=>{$('e-age').classList.toggle('stop',age()>18);err('age',age()>18?TROP:'');err('cat','');$('ok1').checked=$('ok2').checked=$('valide').checked=false;choix()};
 $('cats').onchange=e=>{const n=+e.target.value;if(cat!==n){cat=n;videAudio()}err('cat','')};
 $('prec').onclick=()=>{if(rec||occupe)return err('audio',"Arrêtez d'abord l'enregistrement.");son.pause();pas--;montre(true)};
 $('f').onsubmit=e=>{
