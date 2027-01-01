@@ -3,7 +3,7 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,sans-serif}header{background:var(--head);color:#fff}header div,main,footer{max-width:42rem;margin:auto;padding:1.1rem 1.25rem}header a{color:#fff;text-decoration:none;font-weight:700;display:inline-flex;gap:.7rem;align-items:center}header img{border-radius:9px}
 h1{font-size:1.8rem;line-height:1.25;margin:1rem 0 .3rem}h2{font-size:1.15rem;margin:2rem 0 .4rem}p,li{margin:.5rem 0}ul,ol{padding-inline-start:1.3rem}a{color:var(--accent);overflow-wrap:anywhere}.date{color:var(--muted)}footer{border-top:1px solid var(--line);margin-top:2.5rem;color:var(--muted)}footer a{margin-inline-end:1.2rem;display:inline-block;padding:.3rem 0}[dir=rtl]{line-height:1.9}section[lang=ar]{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem}</style></head>
 <body><header><div><a href="/"><img src="/icone.png" alt="" width="36" height="36">Halaqa Tajwid</a></div></header><main>
-<p><a href="#ar" lang="ar">العربية</a></p><h1>Confidentialité</h1><p class="date">Mise à jour le 29 décembre 2026</p>
+<p><a href="#ar" lang="ar">العربية</a></p><h1>Confidentialité</h1><p class="date">Mise à jour le 1er janvier 2027</p>
 <h2>En bref</h2>
 <ul><li>Vos récitations sont pour vous et les professeurs de votre session. Personne d’autre ne peut les écouter dans l’application.</li>
 <li>Pas de publicité, pas de revente de données, pas de suivi.</li>
@@ -16,6 +16,8 @@ h1{font-size:1.8rem;line-height:1.25;margin:1rem 0 .3rem}h2{font-size:1.15rem;ma
 <li>Vos sessions : leur nom, leur description, qui en fait partie et avec quel rôle.</li>
 <li>Vos enregistrements et les fichiers audio que vous ajoutez : récitations, mémos vocaux du professeur, lecture choisie (Hafs ou Warsh), réponses écrites ou audio, mots entourés et commentaires.</li>
 <li>Vos rendez-vous : date, lieu ou lien, sujet, avis du professeur.</li>
+<li>Les quiz : les questions du professeur, et, quand le quiz lui est envoyé, vos réponses, votre voix pour un mot caché, la date d’envoi, sa correction et son commentaire. Si la correction est immédiate, vos réponses et votre voix ne sont ni envoyées ni gardées.</li>
+<li>Les leçons et les annonces du professeur : textes, PDF, audios et liens vidéo qu’il ajoute.</li>
 <li>Pour les notifications : l’adresse technique de votre téléphone, sa langue et son fuseau horaire.</li>
 <li>Vos signalements et les personnes que vous bloquez.</li>
 <li>Vos idées et problèmes envoyés depuis « Mon compte » : ils sont anonymes.</li>
@@ -24,13 +26,14 @@ h1{font-size:1.8rem;line-height:1.25;margin:1rem 0 .3rem}h2{font-size:1.15rem;ma
 <ul><li>Seulement à faire fonctionner l’application, à vous prévenir et à protéger les utilisateurs. Vos enregistrements ne servent ni à la publicité, ni à entraîner une intelligence artificielle.</li>
 <li>Le micro n’est utilisé que lorsque vous touchez « M’enregistrer ». L’application n’ouvre que le fichier audio que vous choisissez.</li></ul>
 <h2>Qui voit quoi</h2>
-<ul><li>Les professeurs de la session voient votre prénom, vos récitations et vos rendez-vous dans cette session. Ils ne voient ni votre année de naissance, ni l’e-mail du parent. Pour un enfant, ils voient « moins de 15 ans », où en est l’accord du parent, et si l’e-mail du parent est le même que celui du compte.</li>
-<li>Les autres élèves ne voient ni votre nom, ni vos récitations, ni vos rendez-vous.</li>
+<ul><li>Les professeurs de la session voient votre prénom, vos récitations, vos réponses aux quiz et vos rendez-vous dans cette session. Ils ne voient ni votre année de naissance, ni l’e-mail du parent. Pour un enfant, ils voient « moins de 15 ans », où en est l’accord du parent, et si l’e-mail du parent est le même que celui du compte.</li>
+<li>Les autres élèves ne voient ni votre nom, ni vos récitations, ni vos réponses aux quiz, ni vos rendez-vous. Les leçons, les quiz et les annonces sont visibles par les élèves de la session quand le professeur les affiche.</li>
+<li>Une vidéo s’ouvre sur son site (YouTube, Vimeo ou Google Drive), qui applique ses propres règles.</li>
 <li>Toute personne inscrite peut trouver une session : elle voit son nom, sa description, son ID et le nom du professeur responsable.</li>
 <li>Le responsable de l’application gère le serveur et pourrait donc techniquement accéder aux données. Il ne les consulte pas, sauf signalement grave, panne à réparer ou obligation légale.</li></ul>
 <h2>Où sont les données</h2>
 <ul><li>Sur les serveurs de Supabase, à Paris.</li>
-<li>Les notifications passent par Google Firebase (Android) ou par Apple (iPhone), et les e-mails par Google Gmail. Google et Apple peuvent les traiter hors de l’Union européenne. Le texte d’une notification peut contenir un prénom, le nom de la session, un passage ou une date.</li></ul>
+<li>Les notifications passent par Google Firebase (Android) ou par Apple (iPhone), et les e-mails par Google Gmail. Google et Apple peuvent les traiter hors de l’Union européenne. Le texte d’une notification peut contenir un prénom, le nom de la session, un passage, une date, le titre d’un quiz ou d’une leçon, ou le texte d’une annonce.</li></ul>
 <h2>Combien de temps</h2>
 <ul><li>Jusqu’à ce que vous les effaciez. Supprimer votre compte efface aussitôt votre profil, vos récitations et les sessions dont vous êtes responsable. Des copies de sécurité peuvent rester quelques jours.</li>
 <li>Les signalements sont gardés un an au plus, sauf procédure en cours.</li></ul>
@@ -46,7 +49,7 @@ h1{font-size:1.8rem;line-height:1.25;margin:1rem 0 .3rem}h2{font-size:1.15rem;ma
 <li>Pour le reste, ou si vous n’avez plus l’application, écrivez à <a dir="ltr" href="mailto:halaqatajwid.app@gmail.com">halaqatajwid.app@gmail.com</a>. Réponse sous un mois.</li>
 <li>Vous pouvez aussi vous adresser à la CNIL : <a dir="ltr" href="https://www.cnil.fr">www.cnil.fr</a></li></ul>
 <h2>Si cette page change</h2>
-<p>La date en haut est mise à jour. Pour un changement important, l’application vous prévient.</p><section id="ar" lang="ar" dir="rtl"><h2>الخصوصية</h2><p class="date">آخر تحديث: 29 ديسمبر 2026</p>
+<p>La date en haut est mise à jour. Pour un changement important, l’application vous prévient.</p><section id="ar" lang="ar" dir="rtl"><h2>الخصوصية</h2><p class="date">آخر تحديث: 1 يناير 2027</p>
 <h2>باختصار</h2>
 <ul><li>تلاواتك لك ولأساتذة حلقتك. ولا يمكن لغيرهم سماعها في التطبيق.</li>
 <li>لا إعلانات، ولا بيع للبيانات، ولا تتبّع.</li>
@@ -59,6 +62,8 @@ h1{font-size:1.8rem;line-height:1.25;margin:1rem 0 .3rem}h2{font-size:1.15rem;ma
 <li>حلقاتك: اسمها ووصفها وأعضاؤها وأدوارهم.</li>
 <li>تسجيلاتك والملفات الصوتية التي تضيفها: التلاوات، ومذكرات الأستاذ الصوتية، والرواية المختارة (حفص أو ورش)، والردود المكتوبة أو الصوتية، والكلمات المحدَّدة، والتعليقات.</li>
 <li>مواعيدك: التاريخ والمكان أو الرابط والموضوع ورأي الأستاذ.</li>
+<li>الاختبارات: أسئلة الأستاذ، وعندما يُرسل الاختبار إليه: إجاباتك، وصوتك في سؤال الكلمة المخفية، وتاريخ الإرسال، وتصحيحه وتعليقه. أما إذا كان التصحيح فوريًا فلا تُرسل إجاباتك ولا صوتك ولا يُحفظ منها شيء.</li>
+<li>دروس الأستاذ وإعلاناته: ما يضيفه من نصوص وملفات PDF وتسجيلات صوتية وروابط فيديو.</li>
 <li>للإشعارات: العنوان التقني لهاتفك ولغته ومنطقته الزمنية.</li>
 <li>بلاغاتك ومن حظرتَهم.</li>
 <li>الأفكار والمشاكل المرسلة من «حسابي»: وهي مجهولة المصدر.</li>
@@ -67,13 +72,14 @@ h1{font-size:1.8rem;line-height:1.25;margin:1rem 0 .3rem}h2{font-size:1.15rem;ma
 <ul><li>فقط لتشغيل التطبيق وإبلاغك وحماية المستخدمين. لا تُستعمل تسجيلاتك للإعلانات ولا لتدريب الذكاء الاصطناعي.</li>
 <li>لا يُستعمل الميكروفون إلا حين تضغط على «سجّل». ولا يفتح التطبيق إلا الملف الصوتي الذي تختاره.</li></ul>
 <h2>من يرى ماذا</h2>
-<ul><li>يرى أساتذة الحلقة اسمك وتلاواتك ومواعيدك في هذه الحلقة. ولا يرون سنة ميلادك ولا بريد الوالد. وللطفل يرون «أقل من 15 سنة» وحالة موافقة الوالد وهل بريد الوالد هو نفسه بريد الحساب.</li>
-<li>لا يرى الطلاب الآخرون اسمك ولا تلاواتك ولا مواعيدك.</li>
+<ul><li>يرى أساتذة الحلقة اسمك وتلاواتك وإجاباتك في الاختبارات ومواعيدك في هذه الحلقة. ولا يرون سنة ميلادك ولا بريد الوالد. وللطفل يرون «أقل من 15 سنة» وحالة موافقة الوالد وهل بريد الوالد هو نفسه بريد الحساب.</li>
+<li>لا يرى الطلاب الآخرون اسمك ولا تلاواتك ولا إجاباتك في الاختبارات ولا مواعيدك. أما الدروس والاختبارات والإعلانات فيراها طلاب الحلقة عندما يُظهرها الأستاذ.</li>
+<li>يُفتح الفيديو في موقعه (YouTube أو Vimeo أو Google Drive)، وله قواعده الخاصة.</li>
 <li>يمكن لكل مسجَّل أن يجد حلقة: فيرى اسمها ووصفها ورمزها واسم الأستاذ المسؤول.</li>
 <li>المسؤول عن التطبيق يدير الخادم، فيمكنه تقنيًا الوصول إلى البيانات. لكنه لا يطّلع عليها إلا عند بلاغ خطير أو إصلاح عطل أو التزام قانوني.</li></ul>
 <h2>أين البيانات</h2>
 <ul><li>على خوادم Supabase في باريس.</li>
-<li>تمر الإشعارات عبر Google Firebase (أندرويد) أو Apple (آيفون) والرسائل عبر Google Gmail، وقد تعالجها Google وApple خارج الاتحاد الأوروبي. وقد يحتوي نص الإشعار على اسم أو اسم الحلقة أو مقطع أو تاريخ.</li></ul>
+<li>تمر الإشعارات عبر Google Firebase (أندرويد) أو Apple (آيفون) والرسائل عبر Google Gmail، وقد تعالجها Google وApple خارج الاتحاد الأوروبي. وقد يحتوي نص الإشعار على اسم أو اسم الحلقة أو مقطع أو تاريخ أو عنوان اختبار أو درس أو نص إعلان.</li></ul>
 <h2>كم من الوقت</h2>
 <ul><li>إلى أن تحذفها. حذف حسابك يمحو فورًا ملفك وتلاواتك والحلقات التي أنت مسؤول عنها. وقد تبقى نسخ احتياطية بضعة أيام.</li>
 <li>تُحفظ البلاغات سنة على الأكثر، إلا عند وجود إجراء قائم.</li></ul>
